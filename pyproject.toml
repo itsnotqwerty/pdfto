@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdfto"
+version = "0.1.0"
+description = "Convert PDFs to Markdown or plain text via font-aware heuristics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pymupdf>=1.23",
+    "typer>=0.12",
+]
+
+[project.scripts]
+pdfto = "pdfto.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdfto"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.4",
+]

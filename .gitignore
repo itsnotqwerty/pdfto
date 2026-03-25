@@ -1,0 +1,6 @@
+txt/
+pdf/
+md/
+**/__pycache__/
+**/*.egg-info/
+dist/
