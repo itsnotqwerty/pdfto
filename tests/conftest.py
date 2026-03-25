@@ -1,4 +1,5 @@
 """Shared pytest fixtures that build minimal in-memory PDFs using PyMuPDF."""
+
 from __future__ import annotations
 
 import pytest

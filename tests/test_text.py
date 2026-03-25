@@ -12,12 +12,15 @@ from pdfto.models import Block, Document, Page, TextSpan
 # Helpers
 # ---------------------------------------------------------------------------
 
+
 def _span(text: str) -> TextSpan:
-    return TextSpan(text=text, font_size=12.0, is_bold=False, is_italic=False, is_mono=False)
+    return TextSpan(
+        text=text, font_size=12.0, is_bold=False, is_italic=False, is_mono=False
+    )
 
 
 def _block(kind: str, text: str) -> Block:
-    return Block(kind=kind, spans=[_span(text)])
+    return Block(kind=kind, spans=[_span(text)])  # type: ignore
 
 
 def _doc(*page_block_lists: list[Block]) -> Document:
@@ -32,6 +35,7 @@ def _doc(*page_block_lists: list[Block]) -> Document:
 # ---------------------------------------------------------------------------
 # _render_block
 # ---------------------------------------------------------------------------
+
 
 class TestRenderBlock:
     def test_heading_1_underline_equals(self):
@@ -66,6 +70,7 @@ class TestRenderBlock:
 # ---------------------------------------------------------------------------
 # convert
 # ---------------------------------------------------------------------------
+
 
 class TestConvert:
     def test_single_page_blocks_joined_by_double_newline(self):

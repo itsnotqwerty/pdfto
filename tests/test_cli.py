@@ -14,6 +14,7 @@ runner = CliRunner()
 # _ext_for
 # ---------------------------------------------------------------------------
 
+
 class TestExtFor:
     def test_markdown_returns_md(self):
         assert _ext_for(Format.markdown) == ".md"
@@ -25,6 +26,7 @@ class TestExtFor:
 # ---------------------------------------------------------------------------
 # _collect_pdfs
 # ---------------------------------------------------------------------------
+
 
 class TestCollectPdfs:
     def test_single_pdf_path_returned(self, tmp_path):
@@ -61,6 +63,7 @@ class TestCollectPdfs:
 # _resolve_output
 # ---------------------------------------------------------------------------
 
+
 class TestResolveOutput:
     def test_none_output_returns_sibling_with_new_extension(self, tmp_path):
         pdf = tmp_path / "doc.pdf"
@@ -96,6 +99,7 @@ class TestResolveOutput:
 # ---------------------------------------------------------------------------
 # convert command  (via CliRunner)
 # ---------------------------------------------------------------------------
+
 
 class TestConvertCommand:
     def test_no_format_flag_exits_1(self, minimal_pdf):

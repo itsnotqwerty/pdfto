@@ -10,6 +10,7 @@ from pdfto.extractor import _heading_kind, _is_mono_font, _parse_span
 # _is_mono_font
 # ---------------------------------------------------------------------------
 
+
 class TestIsMonoFont:
     def test_courier_is_mono(self):
         assert _is_mono_font("Courier") is True
@@ -33,6 +34,7 @@ class TestIsMonoFont:
 # ---------------------------------------------------------------------------
 # _heading_kind
 # ---------------------------------------------------------------------------
+
 
 class TestHeadingKind:
     def test_ratio_2_is_heading_1(self):
@@ -59,6 +61,7 @@ class TestHeadingKind:
 # ---------------------------------------------------------------------------
 # _parse_span
 # ---------------------------------------------------------------------------
+
 
 class TestParseSpan:
     def _span(self, text="hello", size=12.0, flags=0, font=""):
@@ -92,6 +95,7 @@ class TestParseSpan:
 # ---------------------------------------------------------------------------
 # extractor.extract  (integration — uses real fitz-built PDFs)
 # ---------------------------------------------------------------------------
+
 
 class TestExtract:
     def test_returns_document_with_correct_source_path(self, minimal_pdf):
